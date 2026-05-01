@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polymarket-war-room-api"
+version = "0.1.0"
+description = "FastAPI backend for Polymarket Intelligence War Room"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.115.12",
+  "uvicorn[standard]==0.34.2",
+  "sqlalchemy==2.0.40",
+  "pydantic-settings==2.9.1",
+  "httpx==0.28.1",
+  "pytest==8.3.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[project.scripts]
+war-room-ingest = "war_room_api.ingest:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
